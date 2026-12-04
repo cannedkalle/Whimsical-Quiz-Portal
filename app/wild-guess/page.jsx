@@ -2,8 +2,6 @@ import { getAppById } from "../../lib/apps";
 import { pageTitle } from "../../lib/names";
 import Game from './Game';
 import './wild-guess.css';
-import './tally.css';
-import './reveal.css';
 import './comparison.css';
 import '../components/quiz-shell.css';
 

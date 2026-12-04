@@ -1,6 +1,7 @@
 'use client';
 
-import { ArrowRightIcon } from "./Icons";
+import { useRef } from "react";
+import { ArrowRightIcon, LivesHearts } from "./Icons";
 
 /* Shared quiz shell: the ONE frame every quiz game shares. There is a
  * single frame — MinimalTopBar + GameResults + GameFooter — and no
@@ -25,8 +26,10 @@ import { ArrowRightIcon } from "./Icons";
  *   `.qs-menu-group` with a `.qs-menu-label` naming the group and a
  *   `.pf-pill-group` with the options; the group label and the pill
  *   group's aria-label say the same thing. Start over lives inside
- *   the menu, after the groups. The score shows "✓ N", with lives
- *   appended in 3-lives mode.
+ *   the menu, after the groups. The menu closes on Escape, and
+ *   focus returns to its toggle. The score shows "✓ N", with lives
+ *   hearts appended in 3-lives mode and "Streak N" appended while
+ *   the streak is 2 or more.
  * - The round label is the game's own round counter, always
  *   "Round N" ("Round N of 10" in 10-question mode), rendered by
  *   the game as `.qs-round` — the label is shared chrome, so the
@@ -47,27 +50,40 @@ import { ArrowRightIcon } from "./Icons";
  *   on the results screen — it is feedback for the last round, and
  *   the results screen is a different moment.
  * - Every quiz game tracks a streak (consecutive correct rounds); a
- *   wrong answer or give-up resets it. Games keep their own question,
+ *   wrong answer or give-up resets it. The frame surfaces it: the
+ *   top bar appends "Streak N" while it is 2 or more, and the
+ *   results screen adds a "Finished on a N streak" line at 2 or
+ *   more. Games keep their own question,
  *   choice, and reveal markup and styling — the shell owns only the
  *   frame. */
 
 /* Minimal top bar: exit, the settings dropdown, the score. The menu
  * is the shell's own `<details>` dropdown; a pick inside collapses it
- * again, so the question is the next thing on screen. The toggle
+ * again, so the question is the next thing on screen. Escape closes
+ * it too, returning focus to the toggle. The toggle
  * itself is not a button, so opening and closing the menu by tapping
- * it is unaffected. The score shows the count, with lives appended in
- * 3-lives mode. */
-export function MinimalTopBar({ settingsSummary, children, onStartOver, score, lives, showLives }) {
+ * it is unaffected. The score shows the count, with lives hearts
+ * appended in 3-lives mode and the streak appended while it is 2 or
+ * more. */
+export function MinimalTopBar({ settingsSummary, children, onStartOver, score, lives, showLives, streak }) {
+  const menuRef = useRef(null);
   const closeOnPick = (event) => {
     if (event.target.closest && event.target.closest('button')) event.currentTarget.open = false;
   };
+  const closeOnEscape = (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = menuRef.current;
+    if (!menu || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  };
   return <div className="qs-top">
     <a className="qs-top-x" href="/" aria-label="Back to all games">✕</a>
-    <details className="qs-menu" onClick={closeOnPick}>
+    <details className="qs-menu" ref={menuRef} onClick={closeOnPick} onKeyDown={closeOnEscape}>
       <summary className="qs-menu-toggle">{settingsSummary}<span aria-hidden="true"> ▾</span></summary>
       <div className="qs-menu-body">{children}<button className="pf-btn qs-settings-restart" type="button" onClick={onStartOver}>Start over</button></div>
     </details>
-    <span className="qs-top-score">✓ {score}{showLives ? <span className="qs-top-lives"> · ♥ {lives}</span> : null}</span>
+    <span className="qs-top-score">✓ {score}{showLives ? <span className="qs-top-lives"> · <LivesHearts lives={lives} /></span> : null}{streak >= 2 ? <span className="qs-top-streak"> · Streak {streak}</span> : null}</span>
   </div>;
 }
 
@@ -85,11 +101,12 @@ export function ResumeNotice() {
  * kicker is shared wording — "10 rounds done!" in 10-question mode,
  * "Out of lives!" in lives mode — and the heading is the same in
  * every game. The score is the hero; nothing restates it. */
-export function GameResults({ kicker, correct, played, onPlayAgain }) {
+export function GameResults({ kicker, correct, played, onPlayAgain, streak }) {
   return <div className="qs-results" role="status">
     <p className="qs-results-kicker">{kicker}</p>
     <h2>Here is how you did.</h2>
     <p className="qs-final-score">{correct}<span> / {played} right</span></p>
+    {streak >= 2 ? <p className="qs-results-streak">Finished on a {streak} streak</p> : null}
     <button className="pf-primary" onClick={onPlayAgain}>Play again <ArrowRightIcon /></button>
   </div>;
 }

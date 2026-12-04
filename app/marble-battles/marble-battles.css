@@ -10,7 +10,7 @@
 .marble-battles .scoreboard {display:flex;gap:8px;flex-wrap:wrap;width:100%}
 .marble-battles .score-pill {display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:36px;background:white;border:1px solid var(--pf-line);border-radius:var(--pf-radius-small);font-size:13px}
 .marble-battles .swatch {width:12px;height:12px;border-radius:50%;border:1px solid var(--pf-control-line)}
-.marble-battles .neutral-swatch {background:#dfe4dd}
+.marble-battles .neutral-swatch {background:var(--pf-line)}
 .marble-battles .control-panel {position:sticky;top:0;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding:24px;border-left:1px solid var(--pf-line);background:white;min-width:0}
 .marble-battles .panel-header {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .marble-battles .eyebrow {font-size:12px;font-weight:800;color:var(--pf-green);margin-bottom:6px}

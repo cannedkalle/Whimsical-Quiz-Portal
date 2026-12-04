@@ -3,6 +3,7 @@
   color-scheme: light;
   --pf-ink: #24352f;
   --pf-muted: #59695f;
+  --pf-muted-deep: #4a5a4f;
   --pf-paper: #fffdf6;
   --pf-surface: #ffffff;
   --pf-line: #d9ded2;
@@ -12,9 +13,12 @@
   --pf-green-edge: #183f2c;
   --pf-lime: #d9ef89;
   --pf-coral: #fa8869;
+  --pf-terracotta: #9d4d37;
   --pf-blue: #85b9e0;
+  --pf-blue-deep: #326b94;
   --pf-gold: #f6ca62;
   --pf-violet: #b9a4e4;
+  --pf-violet-deep: #614689;
   --pf-mint: #aedac3;
   --pf-rose: #e99bb7;
   --pf-orange: #e5a55a;
@@ -28,6 +32,8 @@
   --pf-teal-soft: #e2f4f1;
   --pf-coral-soft: #fee9e3;
   --pf-error: #a13b36;
+  --pf-warning-bg: #fff0d6;
+  --pf-warning-ink: #754315;
   --pf-focus: #265ec7;
   --pf-radius-small: 12px;
   --pf-radius-control: 16px;
@@ -45,7 +51,7 @@
   --ink: var(--pf-ink); --muted: var(--pf-muted); --line: var(--pf-line);
   --paper: var(--pf-paper); --paper-deep: var(--pf-line); --panel: var(--pf-surface);
   --accent: var(--pf-green); --accent-dark: var(--pf-green-hover);
-  --mint: var(--pf-green); --sky: #326b94; --sun: var(--pf-gold);
+  --mint: var(--pf-green); --sky: var(--pf-blue-deep); --sun: var(--pf-gold);
   --font-display: var(--pf-font); --font-body: var(--pf-font); --font-ui: var(--pf-font);
   --lab-border: 1px solid var(--pf-line); --lab-radius: var(--pf-radius-card);
   --lab-control-radius: var(--pf-radius-control); --lab-card-radius: var(--pf-radius-card);
@@ -79,9 +85,6 @@ h1, h2, h3 { color: var(--pf-ink); line-height: 1.15; font-weight: 800; }
  * decorative marks. */
 .pf-icon { width:1em; height:1em; flex:none; vertical-align:-0.125em; }
 .pf-lives { display:inline-flex; align-items:center; gap:2px; color:var(--pf-green); }
-/* Shared game header title: one size across games (content widths still
- * follow the game — centered games stay narrow, aside games stay wide). */
-.pf-game-title { font-size:clamp(30px,4vw,44px); letter-spacing:-1.2px; line-height:1.15; font-weight:800; }
 /* Secondary button: Start over, Restart, difficulty choices. Pressed state
  * is a leaf tint; the pressed checkmark (where a game shows one) comes from
  * that game's own pressed rule, so the mark stays one shared symbol. */
@@ -97,8 +100,6 @@ h1, h2, h3 { color: var(--pf-ink); line-height: 1.15; font-weight: 800; }
 /* Pills mark selection with the green fill alone: never the shared pressed
  * checkmark (that mark belongs to rectangular buttons, below). */
 .pf-pill[aria-pressed="true"]::before { content:none; }
-/* Status pill: a round/score readout that is not a control (bulb's round). */
-.pf-status-pill { display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:8px 14px; border-radius:100px; background:var(--pf-leaf-soft); color:var(--pf-green); font-size:13px; line-height:1.4; font-weight:800; }
 @media(max-width:560px){ .pf-portal-nav .pf-brand{font-size:16px;} .pf-portal-nav .pf-brand img{width:28px;height:28px;} }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -200,7 +200,7 @@ export default function Game() {
    * path is neutral, so it gets no wash. */
   const wash = revealed && !(over && showResults) && pickedCategory !== null ? ` is-${categoryRight ? 'correct' : 'wrong'}` : '';
 
-  return <main className={`twin-terms qs-game${wash}`}><div className="th-layout"><MinimalTopBar settingsSummary={(PLAY_MODES.find((mode) => mode.id === playMode) || {}).label} onStartOver={() => startFresh()} score={correct} lives={lives} showLives={playMode === 'lives'}>
+  return <main className={`twin-terms qs-game${wash}`}><div className="th-layout"><MinimalTopBar settingsSummary={(PLAY_MODES.find((mode) => mode.id === playMode) || {}).label} onStartOver={() => startFresh()} score={correct} lives={lives} showLives={playMode === 'lives'} streak={streak}>
         <div className="qs-menu-group">
           <span className="qs-menu-label">Play mode</span>
           <div className="pf-pill-group" role="group" aria-label="Play mode">
@@ -213,6 +213,7 @@ export default function Game() {
         kicker={playMode === 'ten' ? '10 rounds done!' : 'Out of lives!'}
         correct={correct}
         played={played}
+        streak={streak}
         onPlayAgain={() => startFresh()}
       /> : <>
         {resumed && <ResumeNotice />}

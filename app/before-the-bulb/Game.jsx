@@ -286,6 +286,7 @@ export default function Game() {
           score={snap ? snap.correct : 0}
           lives={lives}
           showLives={playMode === 'lives'}
+          streak={streak}
         >
           <div className="qs-menu-group">
             <span className="qs-menu-label">Pool</span>
@@ -310,6 +311,7 @@ export default function Game() {
               kicker={playMode === 'ten' ? '10 rounds done!' : 'Out of lives!'}
               correct={snap.correct}
               played={snap.answered}
+              streak={streak}
               onPlayAgain={handleRestart}
             />
           ) : (

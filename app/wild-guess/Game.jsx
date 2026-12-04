@@ -226,6 +226,7 @@ export default function Game() {
     score={correct}
     lives={lives}
     showLives={playMode === 'lives'}
+    streak={streak}
   >
     <div className="qs-menu-group">
       <span className="qs-menu-label">Category</span>
@@ -242,6 +243,7 @@ export default function Game() {
         kicker={playMode === 'ten' ? '10 rounds done!' : 'Out of lives!'}
         correct={correct}
         played={played}
+        streak={streak}
         onPlayAgain={startFresh}
       /> : <>
         {resumed && <ResumeNotice />}
