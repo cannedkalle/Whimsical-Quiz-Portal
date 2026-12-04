@@ -34,7 +34,7 @@
 .before-the-bulb .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
 .before-the-bulb .choice-card {
-  --accent: #b35939;
+  --accent: var(--pf-terracotta);
   border: 2px solid var(--pf-control-line);
   border-radius: var(--pf-radius-card);
   background: var(--pf-surface);

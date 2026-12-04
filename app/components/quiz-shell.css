@@ -14,7 +14,7 @@
 .qs-menu-toggle::-webkit-details-marker{display:none}
 .qs-menu-body{position:absolute;right:0;top:calc(100% + 6px);min-width:250px;padding:4px 16px 16px;border:1px solid var(--pf-line);border-radius:12px;background:var(--pf-surface);box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:10}
 .qs-menu-group{margin-top:12px}
-.qs-menu-label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:#4a5a4f}
+.qs-menu-label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--pf-muted-deep)}
 .qs-menu-body .pf-pill-group{margin:0}
 
 @media(max-width:600px){
@@ -105,11 +105,11 @@
  * 13px for the results kicker, 14px for detail and body text inside
  * the reveal.
  *
- * Small-text colour: the frame's small text uses #4a5a4f, not the
- * --pf-muted token (#59695f). Both pass 4.5:1 on the cream paper, but
- * #4a5a4f measures 7.2:1 on paper (#fffdf6) and 6.5:1 on the leaf
- * verdict tint (#edf3df), so the 12px labels keep a clear margin at
- * the smallest sizes instead of sitting just above the bar. */
+ * Small-text colour: the frame's small text uses --pf-muted-deep,
+ * not the --pf-muted token. Both pass 4.5:1 on the cream paper, but
+ * --pf-muted-deep measures 7.2:1 on paper and 6.5:1 on the leaf
+ * verdict tint, so the 12px labels keep a clear margin at the
+ * smallest sizes instead of sitting just above the bar. */
 /* Shared choice token: every game's choice button also carries
  * `.qs-choice`, so hover and press feedback is one token, not five
  * per-game rules. A game's own hover rule may set a stronger lift or
@@ -148,18 +148,19 @@
  * score — so the question is the next thing on screen. The menu opens
  * centred under the toggle instead of right-aligned. */
 .qs-top{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;min-height:44px;margin-bottom:4px}
-.qs-top-x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#4a5a4f;font-size:22px;line-height:1;cursor:pointer;text-decoration:none}
+.qs-top-x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--pf-muted-deep);font-size:22px;line-height:1;cursor:pointer;text-decoration:none}
 .qs-top .qs-menu{justify-self:center}
 .qs-top .qs-menu-body{left:50%;right:auto;transform:translateX(-50%);width:min(440px,calc(100vw - 32px))}
 .qs-top .qs-menu-body .pf-pill-group + .pf-pill-group{margin-top:12px}
 .qs-settings-restart{margin-top:12px}
 .qs-top-score{font-size:16px;font-weight:800;color:var(--pf-green);white-space:nowrap}
-.qs-top-lives{color:#4a5a4f;font-weight:700}
-.qs-round{margin:4px 0 8px;text-align:center;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#4a5a4f}
+.qs-top-lives{color:var(--pf-muted-deep);font-weight:700}
+.qs-top-streak{color:var(--pf-muted-deep);font-weight:700}
+.qs-round{margin:4px 0 8px;text-align:center;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--pf-muted-deep)}
 /* Resume notice: one muted line under the top bar when a game
  * restored an in-progress save with progress. Same small-text
- * colour as the round label (#4a5a4f, 7.2:1 on paper). */
-.qs-resume-note{margin:0 0 4px;text-align:center;font-size:12px;font-weight:600;color:#4a5a4f}
+ * colour as the round label (--pf-muted-deep, 7.2:1 on paper). */
+.qs-resume-note{margin:0 0 4px;text-align:center;font-size:12px;font-weight:600;color:var(--pf-muted-deep)}
 .qs-question{font-size:clamp(24px,3vw,32px);line-height:1.17;margin:8px 0 16px;letter-spacing:-.5px;text-align:center}
 .qs-question:focus{outline:none}
 /* Verdict mark on a choice card: the tapped choice marks itself in
@@ -177,12 +178,13 @@
 .qs-results h2{margin:16px 0}
 .qs-final-score{margin:0 0 24px;font-size:64px;font-weight:800}
 .qs-final-score span{font-size:20px;font-weight:500}
+.qs-results-streak{margin:0 0 24px;font-size:17px;font-weight:700;color:var(--pf-muted)}
 /* Footer + photo credits: page furniture, same on every game — the
  * tagline, the pool label, and the collapsed credits list (the
  * attribution the hotlinked photos require). */
-.qs-footer{display:flex;justify-content:space-between;gap:15px;color:#4a5a4f;font-size:12px;max-width:800px;margin:37px auto 5px}
+.qs-footer{display:flex;justify-content:space-between;gap:15px;color:var(--pf-muted-deep);font-size:12px;max-width:800px;margin:37px auto 5px}
 .qs-footer .qs-spark{color:#aa7013;margin-left:7px}
-.qs-credits{max-width:800px;margin:20px auto 0;color:#4a5a4f;font-size:12px}
+.qs-credits{max-width:800px;margin:20px auto 0;color:var(--pf-muted-deep);font-size:12px}
 .qs-credits ul{list-style:none;padding:0;margin:8px 0 0}
 .qs-credits li{margin-bottom:6px;line-height:1.5}
 .qs-credits a{font-weight:700}

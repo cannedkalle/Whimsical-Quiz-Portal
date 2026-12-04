@@ -182,9 +182,10 @@ const pairPromptById = new Map(pairPrompts.map((prompt) => [prompt.id, prompt]))
  * pattern, lib/resume.mjs): settings must still exist, counters must
  * be sane, and the saved round — an entry, or a real-or-Pokemon pair
  * rebuilt from its prompt ids — must still be in the banks. Only
- * unanswered rounds are saved (the save is written when a round is
- * dealt), so a reload mid-reveal replays that round with the score
- * as it stood when the round was dealt. Anything off returns null
+ * unanswered rounds are saved: the save is written when a round is
+ * dealt — on load, on Next, and at answer time for the round that
+ * follows — so a reload mid-reveal lands on that next round with the
+ * answered round already counted. Anything off returns null
  * and the game starts fresh. */
 function validateSave(saved) {
   if (!Object.hasOwn(modeLabels, saved.mode)) return null;
@@ -393,6 +394,15 @@ export default function Game() {
   /* True when this page load restored a saved game with progress; the
    * shell's resume notice shows until the player answers or moves on. */
   const [resumed, setResumed] = useState(false);
+  /* The board renders only once the mount effect below has restored
+   * the saved game (or recorded the fresh one): the opening state is
+   * a fallback deal, and painting it even for a frame would show a
+   * round that is not the player's. Until then the board shows a
+   * loading line, like the other games' first paint. */
+  const [hydrated, setHydrated] = useState(false);
+  /* The next round, dealt and saved at answer time but not yet
+   * shown; nextRound displays it instead of dealing a new one. */
+  const queuedRef = useRef(null);
 
   const pool = useMemo(() => getPool(level, mode), [level, mode]);
   const choices = useMemo(() => {
@@ -424,10 +434,10 @@ export default function Game() {
    * The counters fall back to a ref, not state: the dealing callback
    * is memoized across the answer that changed them, so its closure
    * can hold last round's score — the ref is always current. */
-  const countersRef = useRef({ score: 0, streak: 0, lives: 3 });
+  const countersRef = useRef({ score: 0, streak: 0, lives: 3, rounds: 0 });
   useEffect(() => {
-    countersRef.current = { score, streak, lives };
-  }, [score, streak, lives]);
+    countersRef.current = { score, streak, lives, rounds };
+  }, [score, streak, lives, rounds]);
   const saveGame = (values) => {
     const pairToSave = values.pairCurrent ?? pairCurrent;
     saveResume(SAVE_KEY, {
@@ -449,7 +459,8 @@ export default function Game() {
 
   /* Restore a saved game on load, or record the opening game so a
    * reload picks it up. Runs once; the opening rounds above are the
-   * fresh-game fallback the restore replaces. */
+   * fresh-game fallback the restore replaces, and the board waits
+   * for this to run before it renders (see `hydrated`). */
   const hydratedRef = useRef(false);
   useEffect(() => {
     if (hydratedRef.current) return;
@@ -457,6 +468,7 @@ export default function Game() {
     const saved = loadResume(SAVE_KEY, validateSave);
     if (!saved) {
       saveGame({});
+      setHydrated(true);
       return;
     }
     setMode(saved.mode);
@@ -481,42 +493,50 @@ export default function Game() {
           : "Pick the kind of name.",
     );
     setResumed(resumeHasProgress({ rounds: saved.rounds, score: saved.score }));
+    setHydrated(true);
   }, []);
 
-  const nextRound = useCallback(() => {
-    setResumed(false);
+  /* Deal the next round without showing it: the round itself plus
+   * the progress set and session window it produces, as one bundle.
+   * finishRound deals and saves this bundle at answer time;
+   * nextRound displays it. The picks draw on the session window
+   * exactly as the deals they replace did. */
+  const dealNext = () => {
     if (mode === "realAnimal") {
       const next = pickPairNext(new Set(recentIdsRef.current));
-      setPairCurrent(next);
-      recentIdsRef.current = applyRecentWindow(recentIdsRef.current, next.answer.id);
       const nextUsed = new Set(usedIds);
       if (nextUsed.size >= pairPrompts.length) nextUsed.clear();
       nextUsed.add(next.answer.id);
-      setUsedIds(nextUsed);
-      setResult("idle");
-      setFeedback("Pick the " + next.target + ".");
-      setRounds((value) => value + 1);
-      /* Warm the reveal photo now, so the reveal is instant. */
-      preloadImages([NAME_QUEST_IMAGES[next.answer.id]?.thumb]);
-      saveGame({ pairCurrent: next, usedIds: [...nextUsed], rounds: rounds + 1 });
-
-      return;
+      return { pair: next, entry: null, usedIds: [...nextUsed], recentIds: applyRecentWindow(recentIdsRef.current, next.answer.id) };
     }
-
     const next = mode === "pokemon" ? pickPokemonModeNext(new Set(recentIdsRef.current), current.id) : pickNext(pool, new Set(recentIdsRef.current), current.id);
-    setCurrent(next);
-    recentIdsRef.current = applyRecentWindow(recentIdsRef.current, next.id);
     const nextUsed = new Set(usedIds);
     if (nextUsed.size >= pool.length) nextUsed.clear();
     nextUsed.add(next.id);
-    setUsedIds(nextUsed);
+    return { pair: null, entry: next, usedIds: [...nextUsed], recentIds: applyRecentWindow(recentIdsRef.current, next.id) };
+  };
+
+  const nextRound = useCallback(() => {
+    setResumed(false);
+    /* The round after an answer was already dealt (and saved) when
+     * that answer landed; show the queued deal. With no queue —
+     * the first Next after a restore — deal one now. */
+    const dealt = queuedRef.current ?? dealNext();
+    queuedRef.current = null;
+    if (mode === "realAnimal") {
+      setPairCurrent(dealt.pair);
+      setFeedback("Pick the " + dealt.pair.target + ".");
+    } else {
+      setCurrent(dealt.entry);
+      setFeedback(mode === "pokemon" ? "Pokemon or not?" : "Pick the kind of name.");
+    }
+    recentIdsRef.current = dealt.recentIds;
+    setUsedIds(new Set(dealt.usedIds));
     setResult("idle");
-    setFeedback(mode === "pokemon" ? "Pokemon or not?" : "Pick the kind of name.");
     setRounds((value) => value + 1);
     /* Warm the reveal photo now, so the reveal is instant. */
-    preloadImages([NAME_QUEST_IMAGES[next.id]?.thumb]);
-    saveGame({ current: next, usedIds: [...nextUsed], rounds: rounds + 1 });
-
+    preloadImages([NAME_QUEST_IMAGES[dealt.pair ? dealt.pair.answer.id : dealt.entry.id]?.thumb]);
+    saveGame({ current: dealt.entry ?? undefined, pairCurrent: dealt.pair ?? undefined, usedIds: dealt.usedIds, rounds: rounds + 1 });
   }, [current.id, mode, pool, usedIds]);
 
   const judgeAnswer = useCallback(
@@ -574,18 +594,47 @@ export default function Game() {
     setResumed(false);
     setResult(nextResult);
     setFeedback(answerLine);
-    setScore((value) => value + (counted ? 1 : 0));
-    setStreak((value) => (counted ? value + 1 : 0));
+    /* Counters come from the ref, not this closure: the judging
+     * callback is memoized across the answer, so its state can be
+     * a render behind — the ref is always current. */
+    const { score, streak, lives, rounds } = countersRef.current;
+    const nextScore = score + (counted ? 1 : 0);
+    const nextStreak = counted ? streak + 1 : 0;
+    setScore(nextScore);
+    setStreak(nextStreak);
     /* Rounds counts finished rounds; the round just answered is one more.
      * A close answer counts as scored, so it never costs a life. */
     const nextLivesCount = nextLives(playMode, lives, counted);
     setLives(nextLivesCount);
     const gameOver = isGameOver(playMode, rounds + 1, nextLivesCount);
     setOver(gameOver);
-    /* A finished game is cleared, never restored. Otherwise the save
-     * stays at the round just answered, as it was dealt: a reload
-     * mid-reveal replays it with the score from when it was dealt. */
-    if (gameOver) clearResume(SAVE_KEY);
+    if (gameOver) {
+      /* A finished game is cleared, never restored. */
+      queuedRef.current = null;
+      clearResume(SAVE_KEY);
+      return;
+    }
+    /* The shared save timing (the other four games): deal the next
+     * round now and save it with this round already counted, so a
+     * reload mid-reveal lands on that next round — the point can
+     * neither be lost nor counted twice. The reveal stays on
+     * screen; nextRound displays the queued deal. The session
+     * window moves now too, so a Start over from the reveal deals
+     * around the queued round as well. */
+    const dealt = dealNext();
+    queuedRef.current = dealt;
+    recentIdsRef.current = dealt.recentIds;
+    /* Warm the next round's reveal photo now, so its reveal is instant. */
+    preloadImages([NAME_QUEST_IMAGES[dealt.pair ? dealt.pair.answer.id : dealt.entry.id]?.thumb]);
+    saveGame({
+      score: nextScore,
+      streak: nextStreak,
+      lives: nextLivesCount,
+      rounds: rounds + 1,
+      current: dealt.entry ?? undefined,
+      pairCurrent: dealt.pair ?? undefined,
+      usedIds: dealt.usedIds,
+    });
   };
 
 
@@ -614,6 +663,7 @@ export default function Game() {
     setOver(false);
     setShowResults(false);
     setResumed(false);
+    queuedRef.current = null;
     /* The fresh game replaces the save: cleared, then its opening
      * round is recorded so a reload picks the new game up. */
     clearResume(SAVE_KEY);
@@ -672,6 +722,7 @@ export default function Game() {
         score={score}
         lives={lives}
         showLives={playMode === "lives"}
+        streak={streak}
       >
         <div className="qs-menu-group">
           <span className="qs-menu-label">Game mode</span>
@@ -703,11 +754,14 @@ export default function Game() {
         </div>
       </MinimalTopBar>
 
-      {over && showResults ? (
+      {!hydrated ? (
+        <p className="name-quest-loading" role="status">Finding a curious name…</p>
+      ) : over && showResults ? (
         <GameResults
           kicker={playMode === "ten" ? "10 rounds done!" : "Out of lives!"}
           correct={score}
           played={rounds + 1}
+          streak={streak}
           onPlayAgain={() => resetGame()}
         />
       ) : (

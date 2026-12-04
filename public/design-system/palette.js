@@ -2,6 +2,7 @@
 export const colors = {
   "ink": "#24352f",
   "muted": "#59695f",
+  "muted-deep": "#4a5a4f",
   "paper": "#fffdf6",
   "surface": "#ffffff",
   "line": "#d9ded2",
@@ -11,9 +12,12 @@ export const colors = {
   "green-edge": "#183f2c",
   "lime": "#d9ef89",
   "coral": "#fa8869",
+  "terracotta": "#9d4d37",
   "blue": "#85b9e0",
+  "blue-deep": "#326b94",
   "gold": "#f6ca62",
   "violet": "#b9a4e4",
+  "violet-deep": "#614689",
   "mint": "#aedac3",
   "rose": "#e99bb7",
   "orange": "#e5a55a",
@@ -27,6 +31,8 @@ export const colors = {
   "teal-soft": "#e2f4f1",
   "coral-soft": "#fee9e3",
   "error": "#a13b36",
+  "warning-bg": "#fff0d6",
+  "warning-ink": "#754315",
   "focus": "#265ec7"
 };
 export const teamColors = [colors.coral, colors.gold, colors.mint, colors.blue, colors.violet, colors.rose, colors.orange, colors.teal];

@@ -135,7 +135,15 @@ accent (Bulb peach/blue, Animal leaf, Name Quest violet); only the chrome
 is uniform.
 
 - **Top row**: `.qs-top` in the shell (44px exit, centred dropdown,
-  score).
+  score). The score is "✓ N", with lives hearts appended in 3-lives
+  mode and "Streak N" appended while the streak is 2 or more; the
+  results screen adds a "Finished on a N streak" line at 2 or more.
+- **Settings menu**: the dropdown closes on a pick, as it always has,
+  and on Escape; Escape returns focus to the menu toggle.
+- **Colour tokens**: one canonical sheet — `playform.css`. Chrome
+  and games use the tokens, not literals. The pastel accents (coral,
+  violet, blue, teal, gold) are decoration only — washes and fills,
+  never text: they measure roughly 1.5–2.4:1 on paper.
 - **Primary action**: `.pf-primary` (Next, Play again, See results).
 - **Secondary button**: `.pf-btn` (Start over, Restart, difficulty
   choices, panel controls). Pressed rectangular buttons show the shared
@@ -182,19 +190,22 @@ clear, with per-game validation against the live pools). The rules:
 - **Save on every deal.** The save carries the settings, the round
   counter, the score, lives and streak where the game has them, the
   dealt/used question ids, and the current round unanswered.
+  Answering a round deals the next one and the save moves to it —
+  in every game, Name Quest included.
 - **Validate on load.** A corrupt, stale, or shape-mismatched save
   is discarded silently and the game starts fresh; loading never
   throws and never restores a half-state.
 - **Clear on completion and on Start over.** A finished game never
   comes back. Start over and settings switches replace the save
   with the fresh game's opening round.
-- **Mid-reveal reloads land on a round boundary.** Balls, Bulb, and
-  Outsider deal the next round when one is answered, and the save
-  moves to it, so a reload mid-reveal lands on that next round with
-  the answered round already counted. Twin Terms restores its
-  give-up reveal state as saved. Name Quest saves only at deal
-  time, so a reload mid-reveal replays the round with the score as
-  it stood when the round was dealt.
+- **Mid-reveal reloads land on a round boundary.** Every game
+  deals the next round when one is answered, and the save moves to
+  it, so a reload mid-reveal lands on that next round with the
+  answered round already counted — the point can neither be lost
+  nor counted twice. (Twin Terms additionally restores its give-up
+  reveal state as saved.) Name Quest's board renders only after
+  its restore has run, so the fallback opening deal it initialises
+  with never paints.
 - **Notice.** When a restore carries progress (past round 1, or a
   score on the board), the question screen shows the shell's one
   line — "Picked up where you left off" (`ResumeNotice` in
