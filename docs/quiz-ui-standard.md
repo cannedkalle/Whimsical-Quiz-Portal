@@ -171,7 +171,10 @@ is uniform.
   reveal still appears, a card still marks itself), it just does
   not travel. No blanket `*` rule; a new animation joins the list
   explicitly or does not ship. Spin Draw's disc is canvas-drawn by
-  script, not CSS, and is out of this block's reach.
+  script, not CSS, and is out of this block's reach — its fling and
+  snap are gated in the script instead, with the same
+  `prefers-reduced-motion` check: a release never glides and the
+  snap lands instantly.
 - **Focus.** One shared `:focus-visible` ring in `app/globals.css`
   in the existing focus token (`--pf-focus`, the colour playform's
   base rule and the shell's choice ring already use), naming the

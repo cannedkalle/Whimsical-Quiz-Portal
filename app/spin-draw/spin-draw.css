@@ -181,4 +181,15 @@
     min-height: 36px;
     padding: 6px 10px;
   }
+
+  /* Phone swatches: the palette wraps so no swatch shrinks below a
+   * 40px touch target (at 390px wide the ten colours would otherwise
+   * share one row at ~30px each). Desktop keeps the single row. */
+  .sd-palette {
+    flex-wrap: wrap;
+  }
+
+  .sd-swatch {
+    flex: 1 1 40px;
+  }
 }
