@@ -45,6 +45,14 @@ const wrapDeg = (d) => {
   if (d < 0) d += 360;
   return d - 180;
 };
+// Reduced motion: the disc's fling and snap are script-animated, so the
+// portal-wide CSS block in globals.css cannot reach them; they are
+// gated here instead. Under reduced motion a release never glides and
+// the snap lands instantly — the rotation still changes, it just does
+// not travel (same rule as the CSS block).
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Clockwise-positive rotation in y-down world coordinates, matching the
 // disc layout: mark N sits at TOP + delta, and rotating the disc by
 // R = -delta brings it back to the top.
@@ -451,7 +459,11 @@ export default function Game() {
     }
     if (best && bestD <= SNAP_TOL) {
       const target = E.R - wrapDeg(best.delta + E.R);
-      E.tween = { from: E.R, to: target, t0: performance.now(), dur: 180 };
+      if (prefersReducedMotion()) {
+        E.R = target; // instant snap: no tween under reduced motion
+      } else {
+        E.tween = { from: E.R, to: target, t0: performance.now(), dur: 180 };
+      }
       requestRender();
     }
   };
@@ -639,7 +651,7 @@ export default function Game() {
       if (E.spin && E.pointers.size <= 1) {
         const v = E.spin.vel;
         E.spin = null;
-        if (Math.abs(v) > 90) {
+        if (Math.abs(v) > 90 && !prefersReducedMotion()) {
           E.flingVel = v; // deg/s, decays in the loop
         } else {
           snapToNearest();

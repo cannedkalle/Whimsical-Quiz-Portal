@@ -415,11 +415,10 @@ export default function Game() {
   /* Reveal-only photo: the answered entry in category/pokemon modes, the
    * pair's answer in realAnimal mode. Null entries render no figure. */
   const revealEntry = mode === "realAnimal" ? pairCurrent.answer : current;
-  /* Reveal media: an embedded photo when one exists, otherwise a discreet
-   * link to the official page (image never embedded for these entries). */
+  /* Reveal media: an embedded photo when one exists; entries whose
+   * image is link-only render no media (no off-site link mid-game). */
   const revealMedia = result !== "idle" && revealEntry ? NAME_QUEST_IMAGES[revealEntry.id] : null;
   const revealImage = revealMedia && revealMedia.thumb ? revealMedia : null;
-  const revealLink = revealMedia && !revealMedia.thumb && revealMedia.link ? revealMedia.link : null;
 
   /* The first question is dealt before anything can preload it; warm its
    * reveal photo on mount so the first reveal is fast too. */
@@ -700,15 +699,16 @@ export default function Game() {
           ? "a Pokemon"
           : "not a Pokemon — it is " + current.category
         : (/^[aeiou]/i.test(current.category) ? "an " : "a ") + current.category;
-  /* Reveal media, moved off the board into the overlay: the same embedded
-   * photo when one exists, otherwise the same discreet link. */
+  /* Reveal media, moved off the board into the overlay: the embedded
+   * photo when one exists. Entries without a photo get no media — the
+   * old "See what it looks like" link sent players off-site mid-game,
+   * so it was removed; the photo's own credit line stays with the
+   * photo. */
   const revealMediaElement = revealImage ? (
     <figure className="nq-reveal-image">
       <img src={revealImage.thumb} alt={revealEntry.name} loading="eager" fetchpriority="high" decoding="async" onError={(event) => { const figure = event.currentTarget.closest("figure"); if (figure) figure.style.display = "none"; }} />
       <figcaption>Photo: {revealImage.author}, {revealImage.license}, via <a href={revealImage.page} target="_blank" rel="noreferrer">Wikimedia Commons</a></figcaption>
     </figure>
-  ) : revealLink ? (
-    <a className="nq-reveal-link" href={revealLink} target="_blank" rel="noreferrer">See what {revealEntry.name} looks like ↗</a>
   ) : null;
   /* Verdict wash (Kahoot pattern): floods the page on reveal, clears on
    * the results screen. A close answer counts as correct. */

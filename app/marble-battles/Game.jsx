@@ -107,6 +107,21 @@ export default function Game() {
   const [presetKey, setPresetKey] = useState(defaultPresetKey);
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState(null);
+  const [firstRun, setFirstRun] = useState(false);
+
+  /* First-ever visit: show the framing line (the home card's
+   * description) above the arena. The flag is written on that first
+   * mount, so the line appears for the first run only. */
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem('marbleBattlesSeen')) {
+        window.localStorage.setItem('marbleBattlesSeen', '1');
+        setFirstRun(true);
+      }
+    } catch {
+      /* Storage unavailable (e.g. private browsing): skip the line. */
+    }
+  }, []);
 
   // Control values before the simulation exists (first paint only).
   const cfg = config ?? presets[defaultPresetKey];
@@ -192,6 +207,7 @@ export default function Game() {
       <div className="app-shell">
         <section className="stage-band" aria-label="Marble Battles arena">
           <PortalNav />
+          {firstRun && <p className="arena-note">Launch marbles, claim tiles, and watch the board shift.</p>}
           <canvas
             ref={canvasRef}
             id="arena"
