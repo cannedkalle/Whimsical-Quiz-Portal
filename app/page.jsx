@@ -37,7 +37,15 @@ export default function HomePage() {
       <main>
         <div className="lab-intro">
           <h1>A little curious?<br />Come play.</h1>
-          <p>Collect a character. Try a strange name. See where a marble goes.</p>
+          <div className="hero-side">
+            <div className="hero-characters" aria-hidden="true">
+              <img src="/design-system/owl.svg" alt="" />
+              <img src="/design-system/fox.svg" alt="" />
+              <img src="/design-system/bear.svg" alt="" />
+            </div>
+            <p>Collect a character. Try a strange name. See where a marble goes.</p>
+            <span className="hero-byline">Made by CannedKalle and sons.</span>
+          </div>
         </div>
         <section className="lab-section" aria-label="Quiz games">
           <h2 className="lab-section-title">Quiz games</h2>
