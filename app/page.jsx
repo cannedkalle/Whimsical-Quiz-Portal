@@ -23,6 +23,7 @@ function AppCard({ app }) {
 export default function HomePage() {
   return (
     <>
+      <link rel="preload" href="/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <header className="topbar lab-topbar">
         <Link className="pf-brand" href="/"><img src="/design-system/brand.svg" alt="" />{SITE_NAME}</Link>
         <div className="topbar-actions">
