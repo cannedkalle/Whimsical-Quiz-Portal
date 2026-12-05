@@ -1,4 +1,5 @@
 /* Playform Kids. Canonical tokens and controls; sync copies with npm run design:sync. */
+@font-face { font-family: "Baloo 2"; src: url("/fonts/baloo2-latin.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 :root {
   color-scheme: light;
   --pf-ink: #24352f;
@@ -52,7 +53,7 @@
   --paper: var(--pf-paper); --paper-deep: var(--pf-line); --panel: var(--pf-surface);
   --accent: var(--pf-green); --accent-dark: var(--pf-green-hover);
   --mint: var(--pf-green); --sky: var(--pf-blue-deep); --sun: var(--pf-gold);
-  --font-display: var(--pf-font); --font-body: var(--pf-font); --font-ui: var(--pf-font);
+  --font-display: "Baloo 2", var(--pf-font); --font-body: var(--pf-font); --font-ui: var(--pf-font);
   --lab-border: 1px solid var(--pf-line); --lab-radius: var(--pf-radius-card);
   --lab-control-radius: var(--pf-radius-control); --lab-card-radius: var(--pf-radius-card);
   --lab-shadow: none; --lab-shadow-hover: none; --shadow: none;
@@ -69,7 +70,8 @@ button:disabled { cursor: default; }
 button { touch-action: manipulation; }
 img { max-width: 100%; }
 a { color: var(--pf-green); }
-h1, h2, h3 { color: var(--pf-ink); line-height: 1.15; font-weight: 800; }
+h1 { color: var(--pf-ink); line-height: 1.15; font-weight: 800; }
+h2, h3 { color: var(--pf-ink); line-height: 1.15; font-weight: 700; }
 .pf-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; color: var(--pf-ink); text-decoration: none; letter-spacing: -.5px; }
 .pf-brand img { width: 32px; height: 32px; }
 .pf-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 12px 22px; border: 0; border-radius: var(--pf-radius-control); background: var(--pf-green); color: white; font-weight: 800; text-decoration: none; box-shadow: 0 3px 0 var(--pf-green-edge); }
