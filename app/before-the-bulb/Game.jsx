@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ResultReveal from '../components/ResultReveal';
 import { GameFooter, GameResults, MinimalTopBar, ResumeNotice } from '../components/QuizShell';
+import GameMotif from '../components/GameMotif';
 import { clearResume, loadResume, resumeHasProgress, resumeNumber, saveResume } from '../../lib/resume.mjs';
 import { createGame } from '../../lib/before-the-bulb/game.mjs';
 import { PLAY_MODES, isGameOver, nextLives } from '../../lib/quiz-play.mjs';
@@ -280,6 +281,7 @@ export default function Game() {
   return (
     <div className="before-the-bulb">
       <main className={answered && !(over && showResults) ? `shell qs-game is-${isCorrect ? 'correct' : 'wrong'}` : 'shell qs-game'}>
+        <GameMotif game="before-the-bulb" />
         <MinimalTopBar
           settingsSummary={`${mode === 'curated' ? 'Curated' : 'Wild'} · ${(PLAY_MODES.find((play) => play.id === playMode) || {}).label}`}
           onStartOver={handleRestart}

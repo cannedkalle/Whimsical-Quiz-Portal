@@ -1,0 +1,63 @@
+/* Per-game worlds (identity phase 3, 2026-12-14): the --game-accent /
+ * --game-band token pair for each game (design item B7's colour half)
+ * and the motif band that wears them. Every accent is an existing
+ * playform token; the one new assignment is Spin Draw's orange, which
+ * separates it from Tango Cards' coral. Accents stay decoration-only —
+ * no text is set in them. Tokens are keyed on the game's root class
+ * (so the whole screen can use them) and on the band's modifier (so
+ * the band is self-contained wherever it is placed, e.g. Tango's
+ * Topbar). */
+
+.wg, .game-motif--wild-guess { --game-accent: var(--pf-teal); --game-band: var(--pf-teal-soft); }
+.before-the-bulb, .game-motif--before-the-bulb { --game-accent: var(--pf-terracotta); --game-band: var(--pf-gold-soft); }
+.twin-terms, .game-motif--twin-terms { --game-accent: var(--pf-rose); --game-band: var(--pf-rose-soft); }
+.ao-game, .game-motif--animal-outsider { --game-accent: var(--pf-green); --game-band: var(--pf-leaf-soft); }
+.name-quest-page, .game-motif--name-quest { --game-accent: var(--pf-violet-deep); --game-band: var(--pf-violet-soft); }
+.game-motif--tango-cards { --game-accent: var(--pf-coral); --game-band: var(--pf-peach-soft); }
+.marble-battles, .game-motif--marble-battles { --game-accent: var(--pf-blue-deep); --game-band: var(--pf-blue-soft); }
+.spin-draw-page, .game-motif--spin-draw { --game-accent: var(--pf-orange); --game-band: var(--pf-coral-soft); }
+
+/* The band: the game's soft tint, its motif in the accent at texture
+ * strength. Height steps down on phones, and again in the shared
+ * short-screen fit query (quiz-shell.css), so the 390x667 fit
+ * contract — question plus all choices without scrolling — holds. */
+.game-motif {
+  height: 64px;
+  margin: 0 0 16px;
+  border-radius: var(--pf-radius-card);
+  background: var(--game-band);
+  color: var(--game-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.game-motif-tile { flex: none; display: flex; }
+.game-motif svg { width: auto; height: 48px; display: block; }
+
+/* Placement fits: Name Quest's main is a grid with its own gap;
+ * Marble's stage band is a centred flex column with its own gap;
+ * Tango's band rides in the Topbar, aligned to the header column. */
+.name-quest-page .game-motif { margin-bottom: 0; }
+.marble-battles .game-motif { width: 100%; margin-bottom: 0; flex: none; }
+.game-motif--tango-cards { max-width: 1176px; margin: 0 auto; }
+
+@media (max-width: 760px) {
+  .game-motif--tango-cards { margin: 0 20px; }
+}
+@media (max-width: 600px) {
+  .game-motif { height: 48px; margin-bottom: 12px; }
+  .game-motif svg { height: 36px; }
+  .name-quest-page .game-motif, .marble-battles .game-motif { margin-bottom: 0; }
+  .game-motif--tango-cards { margin: 0 20px; }
+}
+@media (max-height: 740px) and (max-width: 600px) {
+  .game-motif { height: 24px; margin-bottom: 8px; border-radius: 12px; }
+  .game-motif svg { height: 18px; }
+  .name-quest-page .game-motif, .marble-battles .game-motif { margin-bottom: 0; }
+  /* Name Quest is the tightest fit: its grid gap under the band would
+   * push the fourth choice past a 667px viewport, so the band gives
+   * 8px of the gap back. Measured: last choice bottom 680 -> 666. */
+  .name-quest-page .game-motif { margin-bottom: -8px; }
+  .game-motif--tango-cards { margin: 0 20px; }
+}

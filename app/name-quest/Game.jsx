@@ -7,6 +7,7 @@ import pokemonAnimalPairs from "../../lib/name-quest/pokemon-animal-pairs.json";
 import { NAME_QUEST_IMAGES } from "../../lib/name-quest/images.mjs";
 import { preloadImages } from "../../lib/preload-images.mjs";
 import { GameFooter, GameResults, MinimalTopBar, ResumeNotice } from "../components/QuizShell";
+import GameMotif from "../components/GameMotif";
 import { clearResume, loadResume, resumeHasProgress, resumeNumber, saveResume } from "../../lib/resume.mjs";
 import ResultReveal from "../components/ResultReveal";
 
@@ -716,6 +717,7 @@ export default function Game() {
 
   return (
     <main className={"name-quest-page qs-game" + (wash ? " " + wash : "")}>
+      <GameMotif game="name-quest" />
       <MinimalTopBar
         settingsSummary={modeLabels[mode] + " · " + (PLAY_MODES.find((play) => play.id === playMode) || {}).label}
         onStartOver={() => resetGame()}

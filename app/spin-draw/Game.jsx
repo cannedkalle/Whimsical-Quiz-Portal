@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import PortalNav from '../components/PortalNav';
+import GameMotif from '../components/GameMotif';
 import { STEPS, DISC_RADIUS, PIN_RADIUS, PALETTE, DEFAULT_COLOR_INDEX } from '../../lib/spin-draw/disc.mjs';
 
 /* Spin Draw: the rotating-disc drawing toy, playable.
@@ -856,6 +857,7 @@ export default function Game() {
     <div className="spin-draw-page">
       <PortalNav />
       <main className="spin-draw">
+        <GameMotif game="spin-draw" />
         <header className="sd-bar">
           <h1 className="sd-bar-title">Spin Draw</h1>
           <div className="sd-bar-actions">
