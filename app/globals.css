@@ -32,6 +32,14 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.2px}h2{f
    the body stack. */
 h1, h2, h3, .pf-brand, .app-copy strong, .quest-name, .th-hint, .lab-section-title { font-family: var(--font-display); }
 
+/* Hero signature block (identity phase 2): existing character SVGs + byline. */
+.hero-side { display: grid; gap: 10px; justify-items: end; }
+.hero-characters { display: flex; gap: 6px; align-items: flex-end; }
+.hero-characters img { width: 88px; height: 88px; }
+.hero-characters img:nth-child(2) { width: 104px; height: 104px; }
+.hero-byline { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--pf-green); }
+@media (max-width: 760px) { .hero-side { justify-items: start; } .hero-characters img { width: 64px; height: 64px; } .hero-characters img:nth-child(2) { width: 76px; height: 76px; } }
+
 /* Home-header install button (app/components/InstallButton.jsx). The
  * button borrows .support-link so it sits quietly next to Support
  * Creator; the help card is the iOS-only instruction sheet. */
