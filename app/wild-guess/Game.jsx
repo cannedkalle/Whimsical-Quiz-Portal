@@ -8,6 +8,7 @@ import { WILD_GUESS_IMAGES } from '../../lib/wild-guess/images.mjs';
 import { subjects } from '../../lib/wild-guess/subjects.mjs';
 import { preloadImages } from '../../lib/preload-images.mjs';
 import { GameFooter, GameResults, MinimalTopBar, ResumeNotice } from '../components/QuizShell';
+import GameMotif from '../components/GameMotif';
 import ResultReveal from '../components/ResultReveal';
 
 /* Balls in the Ballpark, played entirely in the browser: matchups are dealt
@@ -220,7 +221,7 @@ export default function Game() {
 
   const round = reveal ? played : played + 1;
 
-  return <main className={reveal && !(over && showResults) ? `wg qs-game is-${reveal.correct ? 'correct' : 'wrong'}` : 'wg qs-game'}><div className="wg-layout"><MinimalTopBar
+  return <main className={reveal && !(over && showResults) ? `wg qs-game is-${reveal.correct ? 'correct' : 'wrong'}` : 'wg qs-game'}><div className="wg-layout"><GameMotif game="wild-guess" /><MinimalTopBar
     settingsSummary={`${(CATEGORIES.find((cat) => cat.id === category) || {}).label} · ${(PLAY_MODES.find((mode) => mode.id === playMode) || {}).label}`}
     onStartOver={startFresh}
     score={correct}

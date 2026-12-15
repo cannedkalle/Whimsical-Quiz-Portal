@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import PortalNav from '../components/PortalNav';
+import GameMotif from '../components/GameMotif';
 import { RestartIcon } from '../components/Icons';
 import { defaultPresetKey, palette, presets } from '../../lib/marble-battles/config.mjs';
 import { CanvasRenderer } from '../../lib/marble-battles/renderer.mjs';
@@ -207,6 +208,7 @@ export default function Game() {
       <div className="app-shell">
         <section className="stage-band" aria-label="Marble Battles arena">
           <PortalNav />
+          <GameMotif game="marble-battles" />
           {firstRun && <p className="arena-note">Launch marbles, claim tiles, and watch the board shift.</p>}
           <canvas
             ref={canvasRef}

@@ -43,7 +43,7 @@
   flex-direction: column;
   transition: transform .18s, border-color .18s;
 }
-.before-the-bulb .choice-card:nth-child(2) { --accent: #366789; }
+.before-the-bulb .choice-card:nth-child(2) { --accent: var(--pf-blue-deep); }
 .before-the-bulb .choice-card:hover:has(.pick:not(:disabled)) { transform: translateY(-4px); border-color: var(--pf-green); }
 .before-the-bulb .choice-card.is-earlier { border-color: var(--pf-green); background: var(--pf-leaf-soft); }
 .before-the-bulb .choice-card.is-chosen:not(.is-earlier) { border-color: var(--pf-coral); background: var(--pf-peach-soft); }

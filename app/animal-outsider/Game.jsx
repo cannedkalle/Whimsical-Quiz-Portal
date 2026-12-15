@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GameFooter, GameResults, MinimalTopBar, ResumeNotice } from '../components/QuizShell';
+import GameMotif from '../components/GameMotif';
 import { clearResume, loadResume, resumeHasProgress, resumeNumber, saveResume } from '../../lib/resume.mjs';
 import ResultReveal from '../components/ResultReveal';
 import { animals } from '../../lib/animal-outsider/animals.mjs';
@@ -468,6 +469,7 @@ export default function Game() {
   return (
     <main className={revealed && !(over && showResults) ? `ao-game qs-game is-${wasCorrect ? 'correct' : 'wrong'}` : 'ao-game qs-game'}>
       <section className="play-area" aria-label="Animal Outsider quiz">
+        <GameMotif game="animal-outsider" />
         <MinimalTopBar
           settingsSummary={`${difficulty === 'easy' ? 'Easy' : 'Standard'} · ${(PLAY_MODES.find((mode) => mode.id === playMode) || {}).label}`}
           onStartOver={startOver}
