@@ -60,6 +60,7 @@ export default function Game() {
     { id: 'duration', label: 'Duration' },
     { id: 'frequency', label: 'Frequency' },
     { id: 'length', label: 'Length' },
+    { id: 'energy', label: 'Energy' },
   ];
   const heading = useRef(null);
   const historyRef = useRef([]);
