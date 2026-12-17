@@ -94,3 +94,38 @@ and filled 22 licenses the workers had left uncertain.
 - count-microbes-in-earths-oceans: File:Emiliania huxleyi coccolithophore (PLoS).png — CC BY 2.5, Alison R. Taylor (University of North Carolina Wilmington Microscopy Facility). Verified 2026-11-01.
 - count-taste-buds-on-one-tongue: File:Tongue and taste buds.jpg (replaced mouth-interior photo 2026-11-01; new image centers on the tongue) — CC BY-SA 3.0, Saurabh R. Patil. Verified 2026-11-01.
 - count-needles-on-a-pine-tree: File:Pine needles close-up (Unsplash).jpg (replaced PDF scan 2026-11-01) — CC0, Roman Kraft. Verified 2026-11-01.
+
+## Energy category (2026-12-17)
+
+- energy-a-blue-whale-swimming: https://commons.wikimedia.org/wiki/File:Blow_of_a_blue_whale_in_the_Arctic_sea.jpg — CC BY-SA 4.0, AWeith. Verified 2026-12-17.
+- energy-a-ceiling-fan-spinning-all-night: https://commons.wikimedia.org/wiki/File:Ceiling_Fan_Mid-Spin.jpg — CC BY-SA 4.0, Noah Wulf. Verified 2026-12-17.
+- energy-a-child-on-a-swing-at-the-top-of-the-arc: https://commons.wikimedia.org/wiki/File:Giant_multi-child_swing_-_geograph.org.uk_-_6843085.jpg — CC BY-SA 2.0, Oliver Dixon. Verified 2026-12-17.
+- energy-a-glow-stick-glowing-all-night: https://commons.wikimedia.org/wiki/File:Glow_stick_solution.jpg — CC BY-SA 4.0, Myesd. Verified 2026-12-17.
+- energy-a-hand-warmer-warming-your-hands: https://commons.wikimedia.org/wiki/File:Modern_Hand_Warmer_%28FindID_860567%29.jpg — CC BY 2.0, North Lincolnshire Museum, Martin Foreman, 2017-08-10 16:45:06. Verified 2026-12-17.
+- energy-a-leaf-absorbing-sunlight-for-a-day: https://commons.wikimedia.org/wiki/File:Green_leaf_with_sunlight.jpg — CC0, Joselodos. Verified 2026-12-17.
+- energy-a-lighthouse-shining-all-night: https://commons.wikimedia.org/wiki/File:2009_01_01_-_Barnegat_Light_-_Barnegat_Lighthouse_%283167678882%29.jpg — CC BY-SA 2.0, thisisbossi. Verified 2026-12-17.
+- energy-a-match-burning-all-the-way-down: https://commons.wikimedia.org/wiki/File:A_match_burning_out.jpg — CC BY-SA 4.0, Krigore. Verified 2026-12-17.
+- energy-a-swimmer-crossing-the-english-channel: https://commons.wikimedia.org/wiki/File:Arnaud_Chassery_2022.jpg — CC BY-SA 4.0, MageEusébius. Verified 2026-12-17.
+- energy-a-water-heater-heating-a-shower: https://commons.wikimedia.org/wiki/File:Shower_head_for_bath_tube.jpg — CC BY-SA 4.0, EzekielFokam. Verified 2026-12-17.
+- energy-a-wind-turbine-generating-power-on-a-windy-day: https://commons.wikimedia.org/wiki/File:Wind_turbines_along_North_Middle_Road,_Essex_County,_Ontario,_2025-06-29.jpg — CC BY-SA 4.0, Crisco 1492. Verified 2026-12-17.
+- energy-air-conditioning-cooling-a-house-on-a-hot-day: https://commons.wikimedia.org/wiki/File:LG_AIR_CONDITIONER_OUTDOOR_UNIT,_Panasonic_AIR_CONDITIONER_OUTDOOR_UNIT,_National_(Panasonic)_AIR_CONDITIONER_OUTDOOR_UNIT_&_DAIKIN_AIR_CONDITIONER_OUTDOOR_UNIT.jpg — CC BY-SA 4.0, Dinkun Chen. Verified 2026-12-17.
+- energy-an-ai-drawing-one-picture: https://commons.wikimedia.org/wiki/File:2016.03_-_Amsterdam_photo_of_urban_sprayed_street_art_-_I_Robot_in_wall-painting;_a_geotagged_free_urban_picture,_in_the_public_domain_Commons;_Dutch_photography,_Fons_Heijnsbroek,_The_Netherlands_(25937263686).jpg — CC0, Fons Heijnsbroek from Amsterdam, Netherlands. Verified 2026-12-17.
+- energy-boiling-a-bottle-of-water: https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N'OVEEN.jpg — CC BY-SA 4.0, Jacek Halicki. Verified 2026-12-17.
+- energy-burning-a-full-tank-of-gasoline: https://commons.wikimedia.org/wiki/File:Fueling_Car.jpg — CC BY-SA 4.0, Santeri Viinamäki. Verified 2026-12-17.
+- energy-charging-an-electric-car-to-full: https://commons.wikimedia.org/wiki/File:Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg — CC BY-SA 3.0, CEphoto, Uwe Aranas. Verified 2026-12-17.
+- energy-desalinating-a-bathtub-of-seawater: https://commons.wikimedia.org/wiki/File:North_west_view_of_Victorian_Desalination_Plant_from_public_car_park.jpg — CC BY-SA 4.0, JoelCarterRamadge. Verified 2026-12-17.
+- energy-energy-you-gain-from-eating-a-banana: https://commons.wikimedia.org/wiki/File:Cavendish_banana_from_Maracaibo.jpg — CC BY-SA 3.0, Wilfredo Rodríguez (Wilfredor). Verified 2026-12-17.
+- energy-evaporating-a-swimming-pool: https://commons.wikimedia.org/wiki/File:Forfar_Swimming_Pool_-_geograph.org.uk_-_1271414.jpg — CC BY-SA 2.0, Anne Burgess. Verified 2026-12-17.
+- energy-melting-a-mountain-sized-iceberg: https://commons.wikimedia.org/wiki/File:Oceans_Melting_Greenland_(35028283611).jpg — Public domain, NASA Earth RIght Now. Verified 2026-12-17.
+- energy-mount-st-helens-erupting: https://commons.wikimedia.org/wiki/File:MSH80_eruption_mount_st_helens_05-18-80-dramatic-edit.jpg — Public domain, Austin Post. Verified 2026-12-17.
+- energy-niagara-falls-flowing-for-a-day: https://commons.wikimedia.org/wiki/File:Niagara_watervallen_canada.jpg — CC BY-SA 3.0, Quistnix. Verified 2026-12-17.
+- energy-one-dishwasher-cycle: https://commons.wikimedia.org/wiki/File:Dishwasher_open_for_loading.jpg — Copyrighted free use, Carlos Paes. Verified 2026-12-17.
+- energy-one-lightning-bolt: https://commons.wikimedia.org/wiki/File:First_Bolt_of_Lightning_02.jpg — CC BY-SA 4.0, Grice, William b.. Verified 2026-12-17.
+- energy-one-mri-examination: https://commons.wikimedia.org/wiki/File:MRI-Philips.JPG — CC BY 3.0, Jan Ainali. Verified 2026-12-17.
+- energy-running-a-marathon: https://commons.wikimedia.org/wiki/File:Human_running_gait_-_terminal_swing_to_heel_strike_(runner_with_Asics_Metaspeed_Edge_Paris_-_2024_Ljubljana_Marathon).jpg — CC BY-SA 4.0, Petar Milošević. Verified 2026-12-17.
+- energy-stadium-floodlights-for-a-night-game: https://commons.wikimedia.org/wiki/File:Eirias_Stadium_floodlights_-_geograph-5066971-by-Jaggery.jpg — CC BY-SA 2.0, Jaggery. Verified 2026-12-17.
+- energy-sunlight-hitting-earth-for-one-day: https://commons.wikimedia.org/wiki/File:AS09-23-3588_-_Apollo_9_-_Apollo_9_Mission_image_-_Earth_Observation_-_sunlight_on_the_Ocean_-_NARA_-_16674424.jpg — Public domain, Unknown authorUnknown author or not provided. Verified 2026-12-17.
+- energy-the-space-station-flying-around-earth: https://commons.wikimedia.org/wiki/File:STS-135_final_flyaround_of_ISS_1.jpg — Public domain, NASA. Verified 2026-12-17.
+- energy-training-gpt-3: https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg — CC BY-SA 3.0, BalticServers.com. Verified 2026-12-17.
+- energy-using-up-one-aa-battery: https://commons.wikimedia.org/wiki/File:AA_VARTA_battery-side_PNr°0782.jpg — CC BY-SA 4.0, D-Kuru. Verified 2026-12-17.
+- energy-your-brain-thinking-for-a-day: https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_-_large.png — CC0, Department of Radiology, Uppsala University Hospital. Uploaded by Mikael Häggström.. Verified 2026-12-17.

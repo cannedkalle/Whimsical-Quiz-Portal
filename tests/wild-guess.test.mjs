@@ -40,19 +40,20 @@ const { createGame, formatRange, formatScale, readGame, submitChoice, scaleName 
 const { database } = await import('../lib/wild-guess/database.mjs');
 
 test('subject pool deals close, non-overlapping, non-part-whole matchups', () => {
-  assert.equal(subjects.length, 212);
+  assert.equal(subjects.length, 244);
   assert.equal(new Set(subjects.map((subject) => subject.id)).size, subjects.length);
   assert.equal(new Set(subjects.map((subject) => `${subject.category}:${canonicalConceptKey(subject.label)}`)).size, subjects.length);
   assert.deepEqual(subjects.filter((subject) => /\b(big|large|huge|long|full-grown|giant)\b/i.test(subject.label) && !/\bgiant tortoise\b/i.test(subject.label)).map((subject) => subject.label), []);
   assert.ok(subjects.filter((subject) => subject.category === 'frequency' && /wingbeats/i.test(subject.label)).length <= 5);
   assert.equal(subjects.some((subject) => subject.label === 'Two meals eaten by one person'), false);
   assert.equal(subjects.some((subject) => subject.label === 'Two ticks of a clock'), false);
-  assert.deepEqual(subjectCategories, ['count', 'duration', 'frequency', 'length'], 'only reviewed categories deal');
+  assert.deepEqual(subjectCategories, ['count', 'duration', 'frequency', 'length', 'energy'], 'only reviewed categories deal');
   assert.deepEqual(Object.fromEntries(subjectCategories.map((category) => [category, validSubjectPairs(category).length])), {
     count: 212,
     duration: 156,
     frequency: 36,
     length: 56,
+    energy: 96,
   });
   for (const category of subjectCategories) {
     const pairs = validSubjectPairs(category);
