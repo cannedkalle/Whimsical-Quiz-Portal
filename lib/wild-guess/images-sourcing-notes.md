@@ -129,3 +129,29 @@ and filled 22 licenses the workers had left uncertain.
 - energy-training-gpt-3: https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg — CC BY-SA 3.0, BalticServers.com. Verified 2026-12-17.
 - energy-using-up-one-aa-battery: https://commons.wikimedia.org/wiki/File:AA_VARTA_battery-side_PNr°0782.jpg — CC BY-SA 4.0, D-Kuru. Verified 2026-12-17.
 - energy-your-brain-thinking-for-a-day: https://commons.wikimedia.org/wiki/File:Computed_tomography_of_human_brain_-_large.png — CC0, Department of Radiology, Uppsala University Hospital. Uploaded by Mikael Häggström.. Verified 2026-12-17.
+
+## Energy expansion (2026-12-17, rounds 9-17)
+
+- energy-a-3d-printer-printing-a-toy: File:3D printing calibration – 3D printer belt tension and backlash.png — paulo@kiefe.com, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:3D_printing_calibration_%E2%80%93_3D_printer_belt_tension_and_backlash.png
+- energy-a-bear-hibernating-all-winter: File:Grizzly Bear (Ursus arctos ssp.).jpg — Gregory "Slobirdr" Smith, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Grizzly_Bear_%28Ursus_arctos_ssp.%29.jpg
+- energy-a-camera-flash-firing: File:The built in flash of a SLR camera, Pentax MZ-30, firing 1.jpg — W.carter, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:The_built_in_flash_of_a_SLR_camera%2C_Pentax_MZ-30%2C_firing_1.jpg
+- energy-a-child-bouncing-on-a-trampoline: File:Frühling im Park auf Schloss Rheda 16.jpg — Maxbentheim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_im_Park_auf_Schloss_Rheda_16.jpg
+- energy-a-christmas-tree-lit-for-the-whole-holiday: File:Christmas tree sxc hu.jpg — Lotus Head from Johannesburg, Gauteng, South Africa, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Christmas_tree_sxc_hu.jpg
+- energy-a-crane-lifting-a-shipping-container: File:Am Kamerunkai, Container crane, WPAhoi, Hamburg (P1080281).jpg — Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Am_Kamerunkai%2C_Container_crane%2C_WPAhoi%2C_Hamburg_%28P1080281%29.jpg
+- energy-a-freight-train-braking-to-a-stop: File:Pacific National freight train Virginia, SA.jpg — Tomoyn, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pacific_National_freight_train_Virginia%2C_SA.jpg
+- energy-a-jumbo-jet-taking-off: File:AirBridgeCargo Boeing 747-8F takeoff at SVO.jpg — Parasini, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:AirBridgeCargo_Boeing_747-8F_takeoff_at_SVO.jpg
+- energy-a-microwave-heating-a-bowl-of-soup: File:Microwave Oven.jpg — Srini297, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Microwave_Oven.jpg
+- energy-a-professional-baseball-pitch: File:Winona State baseball pitcher Mike Wasilik 2014.jpg — EricEnfermero, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Winona_State_baseball_pitcher_Mike_Wasilik_2014.jpg
+- energy-a-professional-soccer-shot: File:Algérie - Arménie - 20140531 - Yacine Brahimi (Alg) face à Taron Voskanyan (Arm).jpg — Clément Bucco-Lechat, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Yacine_Brahimi_%28Alg%29_face_%C3%A0_Taron_Voskanyan_%28Arm%29.jpg
+- energy-a-refrigerator-running-for-a-day: File:Open refrigerator with food at night.jpg — W.carter, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg
+- energy-a-robot-vacuum-cleaning-a-house: File:Roomba original.jpg — Larry D. Moore, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Roomba_original.jpg
+- energy-a-solar-farm-generating-power-on-a-sunny-day: File:Solar panels at Cowdown Solar Farm - geograph.org.uk - 7426019.jpg — Oscar Taylor, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Solar_panels_at_Cowdown_Solar_Farm_-_geograph.org.uk_-_7426019.jpg
+- energy-a-sumo-wrestler-charging: File:Sumo wrestlers 2010-01-14.jpg — davidgsteadman, Public domain, https://commons.wikimedia.org/wiki/File:Sumo_wrestlers_2010-01-14.jpg
+- energy-a-weightlifter-lifting-a-barbell-overhead: File:Rio 2016 - Weightlifting men's 69 kg (29049391600).jpg — Sander van Ginkel, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Rio_2016_-_Weightlifting_men%27s_69_kg_%2829049391600%29.jpg
+- energy-an-electric-eel-giving-one-shock: File:Electric-eel.jpg — Steven G. Johnson, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Electric-eel.jpg
+- energy-charging-a-phone-to-full: File:Mobile phone charger plug - Siemens - 2004.jpg — Tobias ToMar Maier, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mobile_phone_charger_plug_-_Siemens_-_2004.jpg
+- energy-heat-removed-freezing-a-tray-of-ice-cubes: File:Ice cube tray.jpg — Unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ice_cube_tray.jpg
+- energy-heat-removed-freezing-an-ice-rink: File:Earl Armstrong Arena Rink 02.jpg — Ross Dunn, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Earl_Armstrong_Arena_Rink_02.jpg
+- energy-making-the-steel-for-one-car: File:Steelworkers at the Vicasa Steel Mill pour molten steel from the smelter.jpg — SP5 Logan McMinn, Public domain, https://commons.wikimedia.org/wiki/File:Steelworkers_at_the_Vicasa_Steel_Mill_pour_molten_steel_from_the_smelter.jpg
+- energy-shoveling-a-driveway: File:Snow blower on the driveway of Astor Terrace during the Jan 25 2026 snowstorm, Yorkville, Upper East Side, Manhattan.jpg — Deans Charbal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Snow_blower_on_the_driveway_of_Astor_Terrace_during_the_Jan_25_2026_snowstorm%2C_Yorkville%2C_Upper_East_Side%2C_Manhattan.jpg
+- energy-sleeping-through-the-night: File:Sleeping-girl.jpg — rachel CALAMUSA at the Wayback Machine, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Sleeping-girl.jpg

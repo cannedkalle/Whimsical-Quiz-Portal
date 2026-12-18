@@ -40,7 +40,7 @@ const { createGame, formatRange, formatScale, readGame, submitChoice, scaleName 
 const { database } = await import('../lib/wild-guess/database.mjs');
 
 test('subject pool deals close, non-overlapping, non-part-whole matchups', () => {
-  assert.equal(subjects.length, 244);
+  assert.equal(subjects.length, 267);
   assert.equal(new Set(subjects.map((subject) => subject.id)).size, subjects.length);
   assert.equal(new Set(subjects.map((subject) => `${subject.category}:${canonicalConceptKey(subject.label)}`)).size, subjects.length);
   assert.deepEqual(subjects.filter((subject) => /\b(big|large|huge|long|full-grown|giant)\b/i.test(subject.label) && !/\bgiant tortoise\b/i.test(subject.label)).map((subject) => subject.label), []);
@@ -53,7 +53,7 @@ test('subject pool deals close, non-overlapping, non-part-whole matchups', () =>
     duration: 156,
     frequency: 36,
     length: 56,
-    energy: 96,
+    energy: 257,
   });
   for (const category of subjectCategories) {
     const pairs = validSubjectPairs(category);
